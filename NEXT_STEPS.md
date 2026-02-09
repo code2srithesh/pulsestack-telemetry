@@ -14,13 +14,13 @@ cd /Users/srithesh/Desktop/AMD-project/metric-agent
 python3 collector.py --service-id demo-api --interval 5 --batch-size 12 --duration 300
 
 # Terminal 3: Query the system
-curl http://localhost:8080/api/metrics/services
-curl http://localhost:8080/api/metrics/analyze/demo-api?hours=1
+curl http://localhost:9090/api/metrics/services
+curl http://localhost:9090/api/metrics/analyze/demo-api?hours=1
 ```
 
 ### 1.2 Verify Output
 You should see:
-- Service running on `http://localhost:8080`
+- Service running on `http://localhost:9090`
 - Metrics being submitted (check logs)
 - Analysis results with bottleneck insights
 

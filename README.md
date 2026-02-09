@@ -75,7 +75,7 @@ PulseStack consists of four integrated components:
 ```bash
 python metric-agent/collector.py \
   --service-id "api-service-1" \
-  --endpoint "http://localhost:8080" \
+  --endpoint "http://localhost:9090" \
   --interval 5 \
   --batch-size 12
 ```
@@ -109,7 +109,7 @@ python metric-agent/collector.py \
 
 **Example: Submit metrics**
 ```bash
-curl -X POST http://localhost:8080/api/metrics/ingest \
+curl -X POST http://localhost:9090/api/metrics/ingest \
   -H "Content-Type: application/json" \
   -d '{
     "metrics": [
@@ -125,7 +125,7 @@ curl -X POST http://localhost:8080/api/metrics/ingest \
 
 **Example: Analyze bottlenecks**
 ```bash
-curl http://localhost:8080/api/metrics/analyze/api-service-1?hours=2
+curl http://localhost:9090/api/metrics/analyze/api-service-1?hours=2
 ```
 
 **Key Classes:**
@@ -255,18 +255,18 @@ mvn clean package
 mvn spring-boot:run
 ```
 
-Service starts on `http://localhost:8080`.
+Service starts on `http://localhost:9090`.
 
 **3. Run metric collection agent**
 ```bash
 cd metric-agent
 pip install -r requirements.txt
-python collector.py --service-id "my-service" --endpoint "http://localhost:8080"
+python collector.py --service-id "my-service" --endpoint "http://localhost:9090"
 ```
 
 **4. Query analysis**
 ```bash
-curl http://localhost:8080/api/metrics/analyze/my-service?hours=1
+curl http://localhost:9090/api/metrics/analyze/my-service?hours=1
 ```
 
 ---

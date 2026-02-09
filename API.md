@@ -2,7 +2,7 @@
 
 ## Base URL
 ```
-http://localhost:8080/api/metrics
+http://localhost:9090/api/metrics
 ```
 
 ---
@@ -63,7 +63,7 @@ Content-Type: application/json
 
 **Example:**
 ```bash
-curl -X POST http://localhost:8080/api/metrics/ingest \
+curl -X POST http://localhost:9090/api/metrics/ingest \
   -H "Content-Type: application/json" \
   -d '{
     "metrics": [
@@ -101,7 +101,7 @@ Returns distinct service identifiers with at least one metric in the database.
 
 **Example:**
 ```bash
-curl http://localhost:8080/api/metrics/services
+curl http://localhost:9090/api/metrics/services
 ```
 
 ---
@@ -156,13 +156,13 @@ Runs bottleneck detection heuristics over a time window. Returns human-readable 
 **Examples:**
 ```bash
 # Analyze last 1 hour (default)
-curl http://localhost:8080/api/metrics/analyze/api-service-1
+curl http://localhost:9090/api/metrics/analyze/api-service-1
 
 # Analyze last 24 hours
-curl http://localhost:8080/api/metrics/analyze/api-service-1?hours=24
+curl http://localhost:9090/api/metrics/analyze/api-service-1?hours=24
 
 # Analyze last 7 days
-curl http://localhost:8080/api/metrics/analyze/api-service-1?hours=168
+curl http://localhost:9090/api/metrics/analyze/api-service-1?hours=168
 ```
 
 ---
@@ -184,7 +184,7 @@ Simple health endpoint for load balancers and monitoring.
 
 **Example:**
 ```bash
-curl http://localhost:8080/api/metrics/health
+curl http://localhost:9090/api/metrics/health
 ```
 
 ---
@@ -247,7 +247,7 @@ import requests
 import json
 from datetime import datetime
 
-url = "http://localhost:8080/api/metrics/ingest"
+url = "http://localhost:9090/api/metrics/ingest"
 payload = {
     "metrics": [
         {
@@ -265,7 +265,7 @@ print(response.status_code, response.json())
 
 ### JavaScript / Node.js
 ```javascript
-const url = "http://localhost:8080/api/metrics/ingest";
+const url = "http://localhost:9090/api/metrics/ingest";
 const payload = {
   metrics: [
     {
@@ -288,7 +288,7 @@ fetch(url, {
 
 ### Bash / curl
 ```bash
-curl -X POST http://localhost:8080/api/metrics/ingest \
+curl -X POST http://localhost:9090/api/metrics/ingest \
   -H "Content-Type: application/json" \
   -d @payload.json
 ```

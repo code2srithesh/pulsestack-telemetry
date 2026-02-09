@@ -2,7 +2,7 @@
 
 ## NO SETUP NEEDED! ✅
 
-SQLite is file-based. Just run these 3 commands in 3 separate terminals.
+H2 Database is in-memory (no files to manage). Just run these 3 commands in 3 separate terminals.
 
 ---
 
@@ -11,7 +11,7 @@ SQLite is file-based. Just run these 3 commands in 3 separate terminals.
 cd /Users/srithesh/Desktop/AMD-project/telemetry-service
 mvn spring-boot:run
 ```
-**WAIT until you see:** `Started PulseStackApplication in X.XXX seconds`
+**WAIT until you see:** `Tomcat initialized with port(s): 9090`
 
 ---
 
@@ -26,22 +26,22 @@ python3 collector.py --service-id demo-api --duration 300
 
 ## Terminal 3 - Query the Results
 ```bash
-curl http://localhost:8080/api/metrics/services
+curl http://localhost:9090/api/metrics/services
 ```
 
 **You should see:**
 ```json
-{"services":["demo-api"],"count":1}
+{"count":1,"services":["demo-api"]}
 ```
 
-Try another query:
+Try analysis query:
 ```bash
-curl http://localhost:8080/api/metrics/analyze/demo-api?hours=1
+curl http://localhost:9090/api/metrics/analyze/demo-api?hours=1
 ```
 
 ---
 
-## That's it! ✅
+## Done! ✅
 
-Your observability system is now running and collecting metrics in real-time.
-Database is stored in `pulsestack.db` (auto-created, no PostgreSQL needed).
+Your observability system is running and collecting metrics.
+Database is in-memory (automatically created, completely automated).

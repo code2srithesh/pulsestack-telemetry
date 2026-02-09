@@ -19,7 +19,7 @@ import psutil
 import requests
 import argparse
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Optional
 
 # Configure logging for agent diagnostics
@@ -74,7 +74,7 @@ class MetricCollector:
             memory_percent = psutil.virtual_memory().percent
             
             snapshot = {
-                'timestamp': datetime.utcnow().isoformat() + 'Z',
+                'timestamp': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
                 'service_id': self.service_id,
                 'cpu_percent': round(cpu_percent, 2),
                 'memory_percent': round(memory_percent, 2)
@@ -124,7 +124,7 @@ class TelemetryTransmitter:
     def __init__(self, ingestion_endpoint: str, max_retries: int = 3):
         """
         Args:
-            ingestion_endpoint: URL of telemetry service (e.g., http://localhost:8080)
+            ingestion_endpoint: URL of telemetry service (e.g., http://localhost:9090)
             max_retries: Number of retry attempts on failure
         """
         self.endpoint = ingestion_endpoint.rstrip('/')
@@ -236,8 +236,8 @@ if __name__ == '__main__':
                        required=True,
                        help='Unique identifier for the monitored service')
     parser.add_argument('--endpoint',
-                       default='http://localhost:8080',
-                       help='Telemetry ingestion service endpoint (default: http://localhost:8080)')
+                       default='http://localhost:9090',
+                       help='Telemetry ingestion service endpoint (default: http://localhost:9090)')
     parser.add_argument('--interval',
                        type=int,
                        default=5,
