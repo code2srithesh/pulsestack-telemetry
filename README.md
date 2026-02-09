@@ -308,6 +308,4 @@ Perfect for **AMD Cloud / Infrastructure teams** evaluating candidates who under
 
 ---
 
-## License
 
-MIT — See LICENSE file for details.
