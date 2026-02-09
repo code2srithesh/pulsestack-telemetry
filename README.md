@@ -293,19 +293,6 @@ curl http://localhost:9090/api/metrics/analyze/my-service?hours=1
 - Multi-tenancy with authentication
 - Retention policies and archival
 
----
 
-## Resume-Ready Summary
-
-**PulseStack** is a backend systems project demonstrating:
-
-1. **Performance-First Architecture:** Batching, indexing, and query optimization to handle high-frequency writes
-2. **Systems Thinking:** Decoupled agent/ingestion/analysis components; clear separation of concerns
-3. **Cloud Infrastructure Readiness:** Stateless horizontal scalability; durable PostgreSQL backend; RESTful API
-4. **Engineering Judgment:** Chose explainable heuristics over ML; prioritized simplicity and debuggability over feature completeness
-
-Perfect for **AMD Cloud / Infrastructure teams** evaluating candidates who understand observability, backend systems, and operational excellence.
-
----
 
 
